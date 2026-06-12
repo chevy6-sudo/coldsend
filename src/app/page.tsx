@@ -1,101 +1,71 @@
-import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) redirect("/dashboard");
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="min-h-screen flex flex-col">
+      <header className="flex items-center justify-between px-6 py-5 max-w-5xl mx-auto w-full">
+        <div className="flex items-center gap-2">
+          <div className="h-7 w-7 rounded-md bg-accent flex items-center justify-center text-sm font-bold text-accent-fg">
+            C
+          </div>
+          <span className="font-semibold tracking-tight">ColdSend</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <nav className="flex items-center gap-3 text-sm">
+          <Link href="/login" className="text-muted hover:text-foreground">
+            Sign in
+          </Link>
+          <Link href="/signup" className="btn-primary">
+            Get started
+          </Link>
+        </nav>
+      </header>
+
+      <section className="flex-1 flex items-center">
+        <div className="max-w-3xl mx-auto px-6 text-center py-20">
+          <p className="text-accent text-sm font-medium mb-4">
+            Cold email for builders, not enterprises
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+            Send 20–100 personalised cold emails a week.
+            <br />
+            Without the bloated price tag.
+          </h1>
+          <p className="text-muted mt-6 text-lg max-w-xl mx-auto">
+            ColdSend is a stripped-down cold email pipeline for solo developers
+            and indie hackers. CSV in, AI-personalised sequences out, with
+            follow-ups, tracking and deliverability basics handled.
+          </p>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <Link href="/signup" className="btn-primary">
+              Start sending free
+            </Link>
+            <Link href="/login" className="btn-ghost">
+              I have an account
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4 mt-16 text-left">
+            {[
+              ["AI personalisation", "claude-sonnet-4-5 writes a unique opener for every lead."],
+              ["Auto follow-ups", "Multi-step sequences that stop the moment someone replies."],
+              ["Deliverability basics", "Rate limits, warm-up, unsubscribe and suppression built in."],
+            ].map(([title, body]) => (
+              <div key={title} className="card p-5">
+                <h3 className="font-medium mb-1.5">{title}</h3>
+                <p className="text-sm text-muted">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
